@@ -4,6 +4,10 @@ cryptography==50.0.2
 fastapi==0.162.0
 httpx==0.28.1
 pycardano==0.19.2
+# pycardano still imports the cbor2pure compatibility layer; keep this pair
+# aligned because cbor2 6.x is incompatible with cbor2pure 5.x.
+cbor2==5.9.0
+cbor2pure==5.7.2
 python-dotenv==1.2.4
 pytest==9.2.0
 uvicorn==0.54.0
