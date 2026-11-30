@@ -39,15 +39,15 @@ function SettingsPage() {
               <LedgerStatusBadge />
             </Field>
             <Field label="Uso da rede">
-              A conexão identifica a carteira; arquivos e hashes permanecem locais nesta etapa
+              A API prepara transações e consulta evidências; a carteira assina e envia
             </Field>
           </dl>
         </Panel>
-        <Panel title="Recursos opcionais">
+        <Panel title="Carteira e publicação">
           <dl className="space-y-3">
             <Field label="Entrada">Conexão CIP-30, sem assinatura de login</Field>
             <Field label="Publicação on-chain">
-              <Badge variant="info">Fora do fluxo atual</Badge>
+              <Badge variant="success">Ativa na Cardano Preview</Badge>
             </Field>
           </dl>
         </Panel>

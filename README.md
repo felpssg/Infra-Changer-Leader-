@@ -5,16 +5,17 @@
 
 PoC para registrar e comparar versões de topologias de infraestrutura. A aplicação recebe arquivos Draw.io (`.drawio`) ou JSON, calcula SHA-256 sobre os bytes originais, normaliza o diagrama para visualização e mostra as diferenças entre versões. Com uma carteira Cardano CIP-30 na rede Preview, o usuário pode aprovar uma transação que publica o hash e os identificadores da versão em metadados Cardano. A página de verificação compara o arquivo com o hash recuperado da transação confirmada.
 
-O arquivo e a topologia permanecem no IndexedDB do navegador. A blockchain recebe somente hash, identificador de versão, data e vínculo com a versão anterior. 
+Conectar a carteira abre o espaço de trabalho correspondente naquele navegador. Os arquivos, hashes e histórico ficam no IndexedDB local, separados pelo endereço Cardano. A blockchain recebe somente hash, identificador de versão, data e vínculo com a versão anterior.
 
 ## Funcionalidades
 
-- Conexão com carteira Cardano CIP-30 para selecionar o espaço de trabalho local.
+- Conexão com carteira Cardano CIP-30 para selecionar o espaço de trabalho local por endereço.
 - Importação de arquivos Draw.io e JSON de até 2 MB, com visualização e normalização.
 - Hash SHA-256 calculado sobre os bytes exatos do arquivo original.
 - Comparação de versões: equipamentos, conexões e alterações estruturais.
 - Criação e assinatura de transação na Cardano Preview pela carteira, sem enviar a chave privada ao servidor.
-- Consulta dos metadados via Blockfrost Preview e verificação independente do hash.
+- Armazenamento local no navegador e consulta dos metadados via Blockfrost Preview.
+- Verificação independente do hash comparando o arquivo original aos metadados confirmados na Cardano.
 - Link público para conferir a transação no CardanoScan Preview.
 
 ## Requisitos testados
@@ -34,7 +35,7 @@ Arquivos principais:
 
 - `ledger/api.py`: API FastAPI, montagem de transação não assinada e consulta pública da transação.
 - `lovable-local/`: dashboard React/Vite e integração com carteira.
-- `tests/`: testes da API, autenticação, hash, metadados, armazenamento e importação.
+- `tests/`: testes da API, hash, metadados, registro e importação.
 - `DRAWIO/`: topologias de demonstração V1 e V2.
 - `samples/`: topologias JSON de exemplo.
 - `tools/manual_uso.html`: manual rápido para a demonstração.
@@ -84,7 +85,7 @@ Na raiz, copie o exemplo e configure sua chave de projeto Blockfrost Preview:
 cp .env.example .env
 ```
 
-Edite `.env` localmente e defina `BLOCKFROST_PROJECT_ID`. Não coloque frases-semente, chaves privadas ou credenciais no GitHub. A frase de recuperação não é necessária para o fluxo da dashboard: a assinatura da transação acontece na carteira.
+Edite `.env` localmente e defina `BLOCKFROST_PROJECT_ID` com a chave de um projeto Cardano Preview. Essa é a única variável obrigatória do backend. Não coloque `.env`, frases-semente, chaves privadas ou credenciais no GitHub. A frase de recuperação não é necessária: a assinatura da transação acontece na carteira.
 
 Na dashboard, `lovable-local/.env.example` já define o endereço da API local. Se necessário, copie para `lovable-local/.env.local`:
 
@@ -92,7 +93,7 @@ Na dashboard, `lovable-local/.env.example` já define o endereço da API local. 
 cp lovable-local/.env.example lovable-local/.env.local
 ```
 
-O `.env.local` não deve ser publicado. A API permite, por padrão, o acesso local da dashboard em `http://localhost:3000` e `http://localhost:5173`.
+O `.env.local` não deve ser publicado. A API permite, por padrão, o acesso local da dashboard em `http://localhost:3000` e `http://localhost:5173`. `CORS_ORIGINS` é opcional e só precisa ser configurada para outra origem.
 
 ## Executar a aplicação
 
@@ -112,10 +113,10 @@ A API fica disponível em `http://127.0.0.1:8000`. Confira a inicialização em 
 curl http://127.0.0.1:8000/health
 ```
 
-Resultado esperado, se `AUTHORIZED_WALLET_ADDRESSES` estiver vazio:
+Resultado esperado:
 
 ```json
-{"status":"ok","network":"Cardano Preview","authorized_wallets":0}
+{"status":"ok","network":"Cardano Preview"}
 ```
 
 **Terminal 2 — dashboard:**
@@ -147,8 +148,8 @@ bun run build
 
 ## Arquivos e dados locais
 
-`.env`, `.venv`, `node_modules`, arquivos privados de `data/private/`, o índice de trabalho `data/registry.json`, builds e caches estão excluídos do Git por `.gitignore`. A aplicação cria seus dados locais conforme necessário. Os arquivos Draw.io de demonstração e os testes automatizados permanecem no repositório.
+`.env`, `.venv`, `node_modules`, índices locais, builds e caches estão excluídos do Git por `.gitignore`. O histórico local fica no armazenamento do navegador e não é incluído no repositório. Os arquivos Draw.io de demonstração e os testes automatizados permanecem no repositório.
 
 ## Limites da PoC
 
-A publicação e a consulta usam **Cardano Preview**, não Mainnet. O rótulo de metadados `2222` é experimental. A conexão da carteira seleciona um espaço local no navegador, mas ainda não fornece autenticação organizacional no servidor. Para hospedagem compartilhada, será necessário implementar autenticação e autorização no backend, armazenamento persistente cifrado, HTTPS, backups e controles de abuso. Consulte [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md).
+A publicação e a consulta usam **Cardano Preview**, não Mainnet. O rótulo de metadados `2222` é experimental. O histórico fica no perfil local do navegador: não é sincronizado entre computadores nem autenticado por um backend. Antes de oferecer espaços compartilhados, implemente autenticação e autorização de servidor, armazenamento persistente, proteção dos diagramas, HTTPS e controles de abuso. Consulte [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md).

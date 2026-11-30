@@ -17,7 +17,7 @@
 - Cardano transaction metadata contains only the ICTL version identifier, source hash, timestamp, and prior version identifier. Never send topology contents to Cardano.
 - Backend routes in `ledger/api.py` build unsigned Preview transactions and query Blockfrost. The browser asks the CIP-30 wallet to sign and submit. Never load server mnemonics or private signing keys in the dashboard flow.
 - Verification reads and validates metadata from the Cardano Preview transaction through `src/lib/icl/ledger-api.ts`. A local hash is never presented as blockchain proof; show MATCH only for a confirmed transaction whose metadata identifies the selected version.
-- Public ledger data comes only from `src/lib/icl/ledger-api.ts`, which reads `VITE_LEDGER_API_BASE_URL`, validates responses, omits credentials, and does not call `/private/*`.
+- Public ledger data comes only from `src/lib/icl/ledger-api.ts`, which reads `VITE_LEDGER_API_BASE_URL`, validates responses, omits credentials, and calls only public chain routes.
 - Keep `.env`, `.env.local`, wallet files, private storage and the working `data/registry.json` out of Git. Keep `.env.example` files free of real credentials.
 - Every demonstration record carries `isMock: true` and renders a MOCK tag. Do not link mock or unsubmitted records to an Explorer.
 - Seed hashes in `seed-hashes.ts` are generated from `seedContent()`; regenerate them when seed topologies change.

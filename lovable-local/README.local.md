@@ -1,6 +1,6 @@
 # Dashboard — execução local
 
-Esta versão usa a carteira para selecionar o espaço de trabalho, sem assinatura de login. Os arquivos, hashes e histórico ficam no IndexedDB do navegador, separados pelo endereço Cardano conectado. A API Python é necessária para montar transações Preview e consultar os metadados on-chain; a assinatura e o envio são aprovados na carteira.
+Esta versão usa a carteira Cardano CIP-30 para selecionar o espaço de trabalho local, sem assinatura de login. Os arquivos, hashes e histórico ficam no IndexedDB do navegador, separados pelo endereço conectado. A API Python é usada para preparar transações Preview e consultar os metadados on-chain; a assinatura e o envio são aprovados pela carteira.
 
 ## Iniciar
 
@@ -8,7 +8,7 @@ Na raiz do projeto:
 
 ```bash
 cd ~/PROJETOBLOCK/lovable-local
-bun install
+bun install --frozen-lockfile
 bun run dev -- --host localhost --port 3000 --strictPort
 ```
 
@@ -36,9 +36,9 @@ Arquivos Draw.io e JSON são aceitos até 2 MB. O hash é calculado sobre os byt
 
 ## Onde ficam os dados
 
-- O original, a topologia normalizada, as versões e os hashes ficam no IndexedDB do perfil atual do navegador.
+- O original, a topologia normalizada, as versões e os hashes ficam no IndexedDB do navegador, separados por endereço Cardano.
 - O espaço é selecionado pelo endereço da carteira. Desconectar limpa o estado da tela, mas mantém os dados locais para a próxima conexão com o mesmo endereço.
-- Os arquivos e a topologia ficam no IndexedDB, não são sincronizados nem enviados ao servidor. A Cardano recebe apenas hash SHA-256 e metadados da versão, depois da aprovação da Lace.
+- Os arquivos e a topologia não são enviados ao servidor. A Cardano recebe apenas o hash SHA-256 e metadados da versão, depois da aprovação da Lace.
 - Limpar os dados do site no navegador apaga o histórico local. Exporte os arquivos importantes e mantenha cópias de segurança.
 
 ## Verificar o build e os testes
@@ -52,4 +52,4 @@ bun run build
 
 ## Antes de hospedar
 
-Esta versão é adequada para demonstração local na Cardano Preview. Antes de hospedar, adicionar autenticação de organização, armazenamento compartilhado e cifrado, HTTPS e controles de acesso. Não hospede diagramas confidenciais com esta configuração local.
+Esta versão é adequada para demonstração local na Cardano Preview. Antes de hospedar como serviço compartilhado, implemente autenticação no servidor, armazenamento persistente, HTTPS e controles de abuso. Não use esta configuração local para diagramas confidenciais.

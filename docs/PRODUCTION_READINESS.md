@@ -7,14 +7,13 @@ A dashboard atual está em uma nova etapa de PoC local. O fluxo de conectar, imp
 - Conexão CIP-30 com Lace e seleção do espaço pelo endereço da carteira.
 - Importação de Draw.io/JSON até 2 MB e normalização de páginas para visualização.
 - SHA-256 calculado sobre os bytes originais do arquivo.
-- Histórico local no IndexedDB e comparação visual/estrutural entre versões.
-- API Python e endpoints de ledger mantidos para as rotas legadas de evidência pública.
+- Histórico separado por endereço no IndexedDB do navegador e comparação visual/estrutural entre versões.
+- API Python para preparar transações Cardano Preview e consultar metadados públicos.
 
 ## Limites da versão atual
 
 - A conexão CIP-30 é controlada pelo cliente. O backend não valida identidade ou permissões nesta versão da dashboard.
-- IndexedDB guarda os originais sem cifragem e fica restrito ao perfil local do navegador.
-- Os arquivos continuam locais ao navegador; não há sincronização, recuperação de dados ou controle de membros da organização.
+- Os arquivos e o histórico ficam no IndexedDB sem cifragem; não há sincronização, recuperação de dados ou controle de membros da organização.
 - A publicação on-chain opera na Cardano Preview via Blockfrost e carteira CIP-30. O backend monta a transação, mas a chave privada permanece na carteira; assinatura e envio dependem de aprovação na Lace.
 - Os hashes detectam alterações nos bytes; não provam que o diagrama corresponde à infraestrutura implantada.
 

@@ -211,30 +211,6 @@ def save_transaction_id(
     return record
 
 
-def save_ipfs_metadata_cid(
-    version_id: str,
-    cid: str,
-    index_path: str | Path = DEFAULT_INDEX_PATH,
-) -> dict[str, Any]:
-    """Associa ao registro o CID do manifesto público fixado no IPFS."""
-    if not isinstance(cid, str) or not re.fullmatch(r"[A-Za-z0-9]{20,120}", cid):
-        raise ValueError("CID IPFS inválido")
-    target_index = Path(index_path)
-    data = _load_index(target_index)
-    record = next(
-        (item for item in data["versions"] if isinstance(item, dict) and item.get("version_id") == version_id),
-        None,
-    )
-    if record is None:
-        raise ValueError(f"versão não encontrada no índice: {version_id}")
-    existing_cid = record.get("ipfs_metadata_cid")
-    if existing_cid and existing_cid != cid:
-        raise ValueError(f"a versão {version_id} já possui outro CID IPFS")
-    record["ipfs_metadata_cid"] = cid
-    _write_index_atomically(target_index, data)
-    return record
-
-
 def get_registry_history(index_path: str | Path = DEFAULT_INDEX_PATH) -> list[dict[str, Any]]:
     """Retorna as versões na ordem de registro, da mais antiga à mais nova."""
     versions = _load_index(Path(index_path))["versions"]

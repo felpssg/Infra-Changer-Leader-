@@ -43,16 +43,16 @@
     <section class="card">
       <h2>1. Preparar o ambiente</h2>
       <p>Abra dois terminais na pasta do projeto. Se a API e a dashboard já estiverem rodando, pule esta etapa.</p>
+      <p>Configure o <code>BLOCKFROST_PROJECT_ID</code> de um projeto Cardano Preview no <code>.env</code>. A aplicação não precisa da frase-semente da carteira nem de uma chave própria para guardar arquivos.</p>
       <p><strong>Terminal 1 — API:</strong></p>
       <pre>cd ~/PROJETOBLOCK
 source .venv/bin/activate
-python -m ledger.private_storage init-key
 python -m ledger.api</pre>
-      <p>O <code>.env</code> deve conter a chave Blockfrost Preview. A frase-semente da carteira não é necessária para este fluxo.</p>
+      <p>A frase-semente da carteira não é necessária para este fluxo.</p>
       <p><strong>Terminal 2 — dashboard:</strong></p>
       <pre>cd ~/PROJETOBLOCK
 cd lovable-local
-bun install
+bun install --frozen-lockfile
 bun run dev -- --host localhost --port 3000 --strictPort</pre>
       <p>Abra <code>http://localhost:3000</code> no navegador com Lace ou outra carteira CIP-30. Use Cardano Preview (testnet).</p>
       <p class="note">Execute o comando do Terminal 2 uma vez. Se aparecer <code>Port 3000 is already in use</code>, a dashboard já está aberta em outro terminal: atualize o navegador em vez de iniciar outra instância. Para reiniciar, use <code>Ctrl+C</code> no terminal do Vite e rode o comando novamente.</p>
@@ -68,7 +68,7 @@ bun run dev -- --host localhost --port 3000 --strictPort</pre>
         <p class="step"><strong>Edite para V2.</strong> Faça uma alteração no Draw.io e salve. Envie a V2, confira hash e diferenças e repita a publicação.</p>
         <p class="step"><strong>Verifique.</strong> Abra o link CardanoScan Preview. O metadado público contém hash e vínculo com a versão anterior, nunca o arquivo da topologia.</p>
       </div>
-      <p class="note">O arquivo e a topologia ficam no IndexedDB deste navegador. O hash SHA-256 e metadados são publicados na Cardano Preview após aprovação da carteira. O arquivo não é cifrado nem sincronizado entre dispositivos. A Lace mostra a taxa antes da assinatura.</p>
+      <p class="note">O arquivo e o histórico ficam no IndexedDB do perfil do navegador, separados por carteira. A blockchain recebe somente SHA-256 e metadados após a aprovação da carteira. Os arquivos não são enviados à API nem sincronizados entre dispositivos. A Lace mostra a taxa antes da assinatura.</p>
     </section>
 
     <section class="card" id="roteiro">
@@ -88,7 +88,7 @@ bun run dev -- --host localhost --port 3000 --strictPort</pre>
       <ul>
         <li><strong>API indisponível:</strong> confira se <code>python -m ledger.api</code> está rodando no Terminal 1.</li>
         <li><strong>Porta 3000 ocupada:</strong> não é erro da aplicação se outra dashboard já está rodando. Use <code>http://localhost:3000</code> ou encerre a instância antiga com <code>Ctrl+C</code> antes de reiniciar.</li>
-        <li><strong>Chave de cifragem ausente:</strong> execute <code>python -m ledger.private_storage init-key</code> e reinicie a API.</li>
+        <li><strong>API indisponível para transações:</strong> confira a chave <code>BLOCKFROST_PROJECT_ID</code> da rede Preview no <code>.env</code> e reinicie a API.</li>
         <li><strong>Assinatura recusada ou sessão expirada:</strong> reconecte a carteira e assine novamente. A sessão é temporária.</li>
         <li><strong>Histórico vazio:</strong> confirme o mesmo endereço Cardano usado ao enviar as versões.</li>
       </ul>

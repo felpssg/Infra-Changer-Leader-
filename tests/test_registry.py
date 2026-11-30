@@ -8,7 +8,6 @@ from ledger.hashing import sha256_file
 from ledger.registry import (
     get_registry_history,
     register_file,
-    save_ipfs_metadata_cid,
     save_transaction_id,
     verify_registered_file,
 )
@@ -132,29 +131,6 @@ def test_save_transaction_id_rejects_malformed_hash(tmp_path):
 
     with pytest.raises(ValueError, match="64 caracteres hexadecimais"):
         save_transaction_id(record["version_id"], "bad", index_path)
-
-
-def test_save_ipfs_metadata_cid_updates_registered_version(tmp_path):
-    topology = tmp_path / "topologia.json"
-    index_path = tmp_path / "registry.json"
-    topology.write_text("{}", encoding="utf-8")
-    record = register_file(topology, index_path)
-
-    updated = save_ipfs_metadata_cid(record["version_id"], "bafy" + "a" * 40, index_path)
-
-    assert updated["ipfs_metadata_cid"] == "bafy" + "a" * 40
-    saved = json.loads(index_path.read_text(encoding="utf-8"))
-    assert saved["versions"][0]["ipfs_metadata_cid"] == "bafy" + "a" * 40
-
-
-def test_save_ipfs_metadata_cid_rejects_malformed_cid(tmp_path):
-    topology = tmp_path / "topologia.json"
-    index_path = tmp_path / "registry.json"
-    topology.write_text("{}", encoding="utf-8")
-    record = register_file(topology, index_path)
-
-    with pytest.raises(ValueError, match="CID IPFS inválido"):
-        save_ipfs_metadata_cid(record["version_id"], "not-a-cid", index_path)
 
 
 def test_get_registry_history_keeps_registration_order(tmp_path):
