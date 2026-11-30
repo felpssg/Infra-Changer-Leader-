@@ -5,7 +5,7 @@
 
 PoC para registrar e comparar versões de topologias de infraestrutura. A aplicação recebe arquivos Draw.io (`.drawio`) ou JSON, calcula SHA-256 sobre os bytes originais, normaliza o diagrama para visualização e mostra as diferenças entre versões. Com uma carteira Cardano CIP-30 na rede Preview, o usuário pode aprovar uma transação que publica o hash e os identificadores da versão em metadados Cardano. A página de verificação compara o arquivo com o hash recuperado da transação confirmada.
 
-O arquivo e a topologia permanecem no IndexedDB do navegador. A blockchain recebe somente hash, identificador de versão, data e vínculo com a versão anterior. Esta versão não sincroniza arquivos entre dispositivos e não comprova que um desenho representa a infraestrutura implantada.
+O arquivo e a topologia permanecem no IndexedDB do navegador. A blockchain recebe somente hash, identificador de versão, data e vínculo com a versão anterior. 
 
 ## Funcionalidades
 
