@@ -59,7 +59,16 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Instale as dependências da dashboard usando o lockfile do Bun:
+Instale o Bun se ainda não estiver disponível. No Linux, o instalador requer `unzip`:
+
+```bash
+sudo apt install unzip
+curl -fsSL https://bun.com/install | bash
+export PATH="$HOME/.bun/bin:$PATH"
+bun --version
+```
+
+Se `bun --version` mostrar uma versão, instale as dependências da dashboard usando o lockfile. Execute cada linha como um comando separado:
 
 ```bash
 cd lovable-local
