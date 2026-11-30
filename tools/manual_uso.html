@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Manual rápido · Infrastructure Change Ledger</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.65 Inter, ui-sans-serif, system-ui, sans-serif; --bg:#f7f8fa; --panel:#ffffff; --line:#d9e0e8; --text:#10243f; --muted:#52657b; --accent:#b58424; --good:#166b48; --warn:#8a6113; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--text); background:var(--bg); }
+    header { padding:1rem max(1rem,calc((100vw - 920px)/2)); border-bottom:1px solid var(--line); background:#ffffff; }
+    header a { color:var(--accent); text-decoration:none; }
+    main { max-width:920px; margin:auto; padding:2rem 1.2rem 4rem; }
+    .kicker { color:var(--accent); font-size:.75rem; font-weight:800; letter-spacing:.14em; }
+    h1 { margin:.25rem 0; font-size:clamp(2rem,5vw,3rem); line-height:1.15; }
+    h2 { margin:0 0 .55rem; font-size:1.25rem; }
+    p,li { color:var(--muted); }
+    .lead { max-width:740px; font-size:1.05rem; }
+    .card { margin:1rem 0; padding:1.1rem 1.2rem; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    .steps { counter-reset:step; }
+    .step { position:relative; padding-left:3rem; }
+    .step::before { counter-increment:step; content:counter(step); position:absolute; left:0; top:.05rem; display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; color:#ffffff; background:var(--accent); font-weight:850; }
+    code,pre { color:#10243f; background:#f0f3f7; border:1px solid var(--line); border-radius:7px; font: .88em/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    code { padding:.12rem .35rem; overflow-wrap:anywhere; }
+    pre { overflow:auto; padding:.8rem; }
+    .note { padding:.75rem .9rem; border-left:3px solid var(--warn); border-radius:5px; background:#fff7e6; color:var(--warn); }
+    .good { color:var(--good); }
+    .toolbar { display:flex; gap:.7rem; flex-wrap:wrap; margin:1.1rem 0; }
+    .button { display:inline-block; padding:.65rem .9rem; border:1px solid var(--line); border-radius:8px; color:var(--text); background:#10243f; text-decoration:none; font-weight:700; }
+    footer { margin-top:2rem; color:#8094aa; font-size:.82rem; }
+    @media print { :root { color-scheme:light; } body { color:#172033; background:white; } header,.toolbar { display:none; } .card { break-inside:avoid; background:white; } p,li,footer { color:#3a4858; } pre,code { color:#172033; background:#f2f5f8; } }
+  </style>
+</head>
+<body>
+  <header><a href="http://localhost:3000">← Voltar ao dashboard</a></header>
+  <main>
+    <div class="kicker">GUIA DE APRESENTAÇÃO · POC LOCAL</div>
+    <h1>Manual rápido de uso</h1>
+    <p class="lead">Conecte uma carteira Cardano, importe uma topologia Draw.io e registre o hash de cada versão na Cardano Preview para consulta pública.</p>
+    <div class="toolbar"><a class="button" href="http://localhost:3000">Abrir o dashboard</a><a class="button" href="#roteiro">Ir ao roteiro de apresentação</a><button class="button" id="print-manual" type="button">Imprimir / salvar em PDF</button></div>
+
+    <section class="card">
+      <h2>1. Preparar o ambiente</h2>
+      <p>Abra dois terminais na pasta do projeto. Se a API e a dashboard já estiverem rodando, pule esta etapa.</p>
+      <p><strong>Terminal 1 — API:</strong></p>
+      <pre>cd ~/PROJETOBLOCK
+source .venv/bin/activate
+python -m ledger.private_storage init-key
+python -m ledger.api</pre>
+      <p>O <code>.env</code> deve conter a chave Blockfrost Preview. A frase-semente da carteira não é necessária para este fluxo.</p>
+      <p><strong>Terminal 2 — dashboard:</strong></p>
+      <pre>cd ~/PROJETOBLOCK
+cd lovable-local
+bun install
+bun run dev -- --host localhost --port 3000 --strictPort</pre>
+      <p>Abra <code>http://localhost:3000</code> no navegador com Lace ou outra carteira CIP-30. Use Cardano Preview (testnet).</p>
+      <p class="note">Execute o comando do Terminal 2 uma vez. Se aparecer <code>Port 3000 is already in use</code>, a dashboard já está aberta em outro terminal: atualize o navegador em vez de iniciar outra instância. Para reiniciar, use <code>Ctrl+C</code> no terminal do Vite e rode o comando novamente.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Autenticar a carteira e registrar V1 → V2</h2>
+      <div class="steps">
+        <p class="step"><strong>Comece sem carteira.</strong> A página deve exibir o acesso e não deve mostrar histórico.</p>
+        <p class="step"><strong>Conecte a carteira.</strong> Escolha a Lace e aprove a conexão na extensão. A dashboard abre assim que reconhecer o endereço; não há assinatura de login.</p>
+        <p class="step"><strong>Envie V1.</strong> Selecione <code>DRAWIO/v1.drawio</code>, escolha a página e confira o SHA-256 e o JSON normalizado.</p>
+        <p class="step"><strong>Registre na Cardano.</strong> Clique em <strong>Registrar na Cardano</strong>. Na Lace, confira Preview, taxa e transação; aprove a assinatura e o envio. A página mostrará o Tx ID e aguardará confirmação em bloco.</p>
+        <p class="step"><strong>Edite para V2.</strong> Faça uma alteração no Draw.io e salve. Envie a V2, confira hash e diferenças e repita a publicação.</p>
+        <p class="step"><strong>Verifique.</strong> Abra o link CardanoScan Preview. O metadado público contém hash e vínculo com a versão anterior, nunca o arquivo da topologia.</p>
+      </div>
+      <p class="note">O arquivo e a topologia ficam no IndexedDB deste navegador. O hash SHA-256 e metadados são publicados na Cardano Preview após aprovação da carteira. O arquivo não é cifrado nem sincronizado entre dispositivos. A Lace mostra a taxa antes da assinatura.</p>
+    </section>
+
+    <section class="card" id="roteiro">
+      <h2>3. Roteiro de apresentação (3 minutos)</h2>
+      <ol>
+        <li>Mostre a tela limpa antes de conectar uma carteira.</li>
+        <li>Autentique a carteira e explique que o histórico é isolado por endereço.</li>
+        <li>Envie V1 e confirme na Lace. Mostre o Tx ID no CardanoScan.</li>
+        <li>Edite e publique V2; compare os hashes e o relatório de diferenças.</li>
+        <li>Desconecte e entre com outra carteira para mostrar que ela não acessa esse histórico.</li>
+      </ol>
+      <p class="note">Um hash diferente comprova que os bytes mudaram; o relatório mostra diferenças estruturais. A blockchain comprova a publicação daquele hash, não que o desenho representa a infraestrutura física real.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Se algo não funcionar</h2>
+      <ul>
+        <li><strong>API indisponível:</strong> confira se <code>python -m ledger.api</code> está rodando no Terminal 1.</li>
+        <li><strong>Porta 3000 ocupada:</strong> não é erro da aplicação se outra dashboard já está rodando. Use <code>http://localhost:3000</code> ou encerre a instância antiga com <code>Ctrl+C</code> antes de reiniciar.</li>
+        <li><strong>Chave de cifragem ausente:</strong> execute <code>python -m ledger.private_storage init-key</code> e reinicie a API.</li>
+        <li><strong>Assinatura recusada ou sessão expirada:</strong> reconecte a carteira e assine novamente. A sessão é temporária.</li>
+        <li><strong>Histórico vazio:</strong> confirme o mesmo endereço Cardano usado ao enviar as versões.</li>
+      </ul>
+    </section>
+
+    <footer>Infrastructure Change Ledger · PoC local · espaços de trabalho separados por carteira no navegador.</footer>
+  </main>
+  <script>document.getElementById("print-manual").addEventListener("click", () => window.print());</script>
+</body>
+</html>

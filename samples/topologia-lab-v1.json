@@ -1,0 +1,10 @@
+{
+  "name": "topologia-lab-v1",
+  "devices": [
+    {"id": "router-1", "type": "router"},
+    {"id": "switch-1", "type": "switch"}
+  ],
+  "links": [
+    {"source": "router-1", "target": "switch-1"}
+  ]
+}
