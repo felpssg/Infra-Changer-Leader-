@@ -97,12 +97,17 @@ O `.env.local` não deve ser publicado. A API permite, por padrão, o acesso loc
 
 ## Executar a aplicação
 
-Abra dois terminais na raiz clonada do projeto.
+Abra dois terminais. **Nos dois**, primeiro entre na pasta clonada. Se o repositório estiver em `~/Infra-Changer-Leader-`, use:
+
+```bash
+cd ~/Infra-Changer-Leader-
+```
+
+Mantenha esse primeiro terminal na raiz do repositório para iniciar a API. No segundo terminal, repita `cd ~/Infra-Changer-Leader-` e depois entre na pasta `lovable-local` para iniciar a dashboard. Se clonou o projeto em outro local, substitua o caminho acima pelo caminho escolhido.
 
 **Terminal 1 — API Python:**
 
 ```bash
-cd Infra-Changer-Leader-
 source .venv/bin/activate
 python -m ledger.api
 ```
@@ -122,7 +127,7 @@ Resultado esperado:
 **Terminal 2 — dashboard:**
 
 ```bash
-cd Infra-Changer-Leader-/lovable-local
+cd lovable-local
 bun run dev -- --host localhost --port 3000 --strictPort
 ```
 
