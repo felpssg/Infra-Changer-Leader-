@@ -94,6 +94,7 @@ Na raiz, copie o exemplo e configure a chave apenas se for usar as funções on-
 ```bash
 cp .env.example .env
 ```
+## É de suma importância que o usuário edite o '.env' com a blockfrost API através do "mv .env env.example" e em seguida retornar para .env através do "mv env.example .env" 
 
 Edite `.env` localmente e defina `BLOCKFROST_PROJECT_ID` com a chave de um projeto Cardano Preview. Sem essa variável, as funções locais continuam disponíveis, mas registro e consulta on-chain não funcionarão. Não coloque `.env`, frases-semente, chaves privadas ou credenciais no GitHub. A frase de recuperação não é necessária: a assinatura da transação acontece na carteira.
 
@@ -144,7 +145,7 @@ bun run dev -- --host localhost --port 3000 --strictPort
 
 Abra `http://localhost:3000` no navegador com a carteira CIP-30 instalada. Conecte a carteira na rede Preview, envie `DRAWIO/v1.drawio` e clique em **Registrar na Cardano**. Confira a rede e a taxa na Lace antes de aprovar. Repita o fluxo com `DRAWIO/v2.drawio` para comparar as versões. A verificação deve usar o mesmo arquivo original registrado; qualquer mudança nos bytes gera `MISMATCH`.
 
-Cada transação exige saldo Preview suficiente para a taxa da rede. O endereço de testnet e a rede Preview são obrigatórios; Mainnet não é usada nesta PoC.
+**Cada transação exige saldo Preview suficiente para a taxa da rede. O endereço de testnet e a rede Preview são obrigatórios; Mainnet não é usada nesta PoC.**
 
 ## Solução de problemas
 
